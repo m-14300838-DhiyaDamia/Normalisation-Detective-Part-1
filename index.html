@@ -53,7 +53,7 @@ main>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
 .ava-lg svg{animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(90,70,200,.35))}@keyframes bob{50%{transform:translateY(-7px)}}
 .dx{display:flex;gap:12px;align-items:flex-end;margin:10px 0}.dx svg{flex:none;animation:idle 3.2s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.dx.joy svg{animation:hop 1s ease-in-out infinite}@keyframes hop{45%{transform:translateY(-12px)}}
+.dx.joy svg{animation:hop 1.1s ease-in-out infinite}
 .dx.oops svg{animation:shk .5s ease-in-out 2}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .bub{position:relative;background:#fff;border:1px solid var(--E);border-radius:3px;padding:10px 14px;max-width:680px;box-shadow:0 8px 18px -10px var(--E);animation:pop .4s cubic-bezier(.3,1.5,.5,1) both;transform-origin:0 100%}
 .bub::before{content:"";position:absolute;left:-7px;bottom:16px;width:12px;height:12px;background:#fff;border-left:1px solid var(--E);border-bottom:1px solid var(--E);transform:rotate(45deg)}
@@ -99,6 +99,24 @@ dialog{max-width:400px;color:var(--ink)}dialog::backdrop{background:rgba(26,22,6
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1a1640;color:#fff;border:1px solid var(--E);border-radius:3px;padding:10px 16px;font-family:'Share Tech Mono',monospace;max-width:90vw;z-index:90;display:none}
 .campus{position:fixed;left:0;right:0;bottom:0;height:38vh;z-index:0;pointer-events:none}.campus svg{width:100%;height:100%;display:block}
 .campus .rl{animation:blink 2.4s ease-in-out infinite}.campus .rl:nth-of-type(2n){animation-delay:-1.2s}@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.campus{position:fixed;left:0;right:0;bottom:0;height:42vh;z-index:0;pointer-events:none}.campus svg{width:100%;height:100%;display:block}
+.campus .rl{animation:blink 2.4s ease-in-out infinite}.campus .rl:nth-of-type(2n){animation-delay:-1.2s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.campus .drone{animation:fly 26s linear infinite}@keyframes fly{from{transform:translateX(-120px)}to{transform:translateX(1720px)}}
+.campus .drone g{animation:hov 2s ease-in-out infinite}@keyframes hov{50%{transform:translateY(5px)}}
+.campus .cl{animation:drift 60s linear infinite alternate}@keyframes drift{to{transform:translateX(90px)}}
+.campus .wd{animation:blink 3.5s ease-in-out infinite}.campus .wd:nth-of-type(3n){animation-delay:-1s}.campus .wd:nth-of-type(3n+1){animation-delay:-2.3s}
+@media(max-width:760px){.campus{height:30vh;opacity:.8}}
+@media(prefers-reduced-motion:reduce){.campus *{animation:none!important}}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:80}
+.resulthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.resulthead>svg{animation:hop 1.1s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 6px 10px rgba(90,70,200,.3));flex:none}
+.streak{color:var(--K);border:1px solid var(--K);border-radius:2px;padding:0 10px;font:13px Orbitron,sans-serif}.pips{color:var(--K);letter-spacing:2px;margin-left:6px}
+.bdex{flex:none;align-self:flex-end;display:flex;align-items:flex-end;gap:8px;margin:0 0 -22px}.bdex .bub{max-width:190px;margin-bottom:70px;font-size:14px}.bdex svg{animation:hop 1.6s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 6px 10px rgba(90,70,200,.3))}
+.brief{overflow:hidden}
+.grid .card::before{content:"";position:absolute;left:0;right:0;top:-100%;height:60%;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 22%,transparent),transparent);transition:top .7s}.grid .card:hover::before{top:130%}
+.dx.joy svg,.dx.think svg{transform-origin:50% 100%}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.05,.94)}45%{transform:translateY(-12px) scale(.97,1.05)}70%{transform:translateY(0) scale(1.03,.96)}}
+@media(max-width:760px){.bdex{display:none}}
 .note{background:rgba(0,150,199,.07);border-left:4px solid var(--E);padding:10px 14px;font-family:'Share Tech Mono',monospace;font-size:14.5px;margin:10px 0}
 .q{font-size:17px;font-weight:600;margin:4px 0 8px}
 @media(max-width:760px){.app{grid-template-columns:1fr}nav{position:static;height:auto;display:flex;overflow-x:auto;gap:4px;padding:10px;border:0;border-bottom:1px solid var(--ln)}nav .brand,nav #prof{display:none}nav button{width:auto;white-space:nowrap}.brief{flex-direction:column;align-items:flex-start}.campus{height:26vh;opacity:.7}}
@@ -106,10 +124,6 @@ dialog{max-width:400px;color:var(--ink)}dialog::backdrop{background:rgba(26,22,6
 </style>
 </head>
 <body>
-<div class="campus" aria-hidden="true"><svg viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5cff" stop-opacity=".16"/><stop offset="1" stop-color="#19cde8" stop-opacity=".06"/></linearGradient></defs>
-<g fill="url(#cg)" stroke="#8a5cff" stroke-opacity=".28"><rect x="60" y="250" width="150" height="150"/><rect x="230" y="200" width="110" height="200"/><rect x="360" y="270" width="190" height="130"/><path d="M640 400V250q80-90 160 0V400z"/><rect x="660" y="210" width="120" height="14"/><rect x="850" y="230" width="150" height="170"/><rect x="1020" y="180" width="100" height="220"/><rect x="1140" y="260" width="200" height="140"/><rect x="1360" y="220" width="160" height="180"/></g>
-<text x="720" y="330" text-anchor="middle" font-family="Orbitron,sans-serif" font-size="22" fill="#7a45ff" fill-opacity=".35" letter-spacing="6">UTHM PAGOH</text>
-<g fill="#ff3bb5"><circle class="rl" cx="285" cy="198" r="3"/><circle class="rl" cx="1070" cy="178" r="3"/><circle class="rl" cx="720" cy="208" r="3"/></g></svg></div>
 <div class="app" id="app"></div>
 <div id="xp"></div><div id="toast"></div>
 <dialog id="dl"><p id="dm"></p><button class="b2" id="dn">Cancel</button> <button class="b" id="dy">Yes, continue</button></dialog>
@@ -151,8 +165,10 @@ function ava(i,sz=64){const a=AV[i]||AV[0],id='g'+i+'_'+sz+Math.floor(Math.rando
  if(a.k==='tudung')front=`<path d="M33 44Q34 28 50 28Q66 28 67 44Q66 34 50 34Q34 34 33 44Z" fill="${a.cl}"/>`;
  const gl=a.gl?`<g fill="none" stroke="#14122a" stroke-width="1.6"><rect x="36" y="42" width="12" height="9" rx="3"/><rect x="52" y="42" width="12" height="9" rx="3"/><path d="M48 46H52"/></g>`:'';
  return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100" role="img" aria-label="avatar"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.bg[0]}"/><stop offset="1" stop-color="${a.bg[1]}"/></linearGradient><clipPath id="c${id}"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#c${id})"><rect width="100" height="100" fill="url(#${id})"/><path d="M10 100Q14 74 50 72Q86 74 90 100Z" fill="${top}"/>${back}<rect x="44" y="62" width="12" height="12" fill="${a.sk}"/><ellipse cx="50" cy="48" rx="17" ry="20" fill="${a.sk}"/>${front}<circle cx="43" cy="48" r="2.3" fill="#14122a"/><circle cx="57" cy="48" r="2.3" fill="#14122a"/><circle cx="43.8" cy="47.2" r=".8" fill="#00f0ff"/><circle cx="57.8" cy="47.2" r=".8" fill="#00f0ff"/>${gl}<path d="M44 58Q50 63 56 58" stroke="#7a2a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><circle cx="50" cy="50" r="48" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/></svg>`}
-function dex(sz=64){return `<svg width="${sz}" height="${sz}" viewBox="0 0 80 80" aria-hidden="true"><line x1="40" y1="6" x2="40" y2="16" stroke="#7a45ff" stroke-width="3"/><circle cx="40" cy="6" r="4" fill="#ff3bb5"/><rect x="14" y="16" width="52" height="40" rx="12" fill="#e9e4ff" stroke="#7a45ff" stroke-width="3"/><rect x="21" y="25" width="38" height="22" rx="8" fill="#17123c"/><circle cx="32" cy="36" r="5" fill="#00f0ff"/><circle cx="48" cy="36" r="5" fill="#00f0ff"/><path d="M34 44Q40 48 46 44" stroke="#00f0ff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="26" y="58" width="28" height="16" rx="5" fill="#8a5cff"/><circle cx="40" cy="66" r="3" fill="#35e08a"/></svg>`}
-function bubble(t,mood=''){return `<div class="dx ${mood}">${dex(64)}<div class="bub"><span class="who">DEX</span>${t}</div></div>`}
+function dex(sz=64,mood=''){const eye=mood==='joy'?'<path d="M27 37Q32 30 37 37M43 37Q48 30 53 37" stroke="#00f0ff" stroke-width="3" fill="none" stroke-linecap="round"/>':mood==='oops'?'<path d="M28 31L36 41M36 31L28 41M44 31L52 41M52 31L44 41" stroke="#ff3bb5" stroke-width="2.6" stroke-linecap="round"/>':mood==='think'?'<circle cx="32" cy="36" r="5" fill="#00f0ff"/><circle cx="48" cy="36" r="3.2" fill="#00f0ff"/>':'<circle cx="32" cy="36" r="5" fill="#00f0ff"/><circle cx="48" cy="36" r="5" fill="#00f0ff"/>';
+ const mouth=mood==='joy'?'<path d="M31 42Q40 52 49 42Z" fill="#00f0ff"/>':mood==='oops'?'<path d="M34 46Q40 41 46 46" stroke="#ff3bb5" stroke-width="2" fill="none" stroke-linecap="round"/>':'<path d="M34 44Q40 48 46 44" stroke="#00f0ff" stroke-width="2" fill="none" stroke-linecap="round"/>';
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 80 80" aria-hidden="true"><line x1="40" y1="6" x2="40" y2="16" stroke="#7a45ff" stroke-width="3"/><circle cx="40" cy="6" r="4" fill="${mood==='oops'?'#ff3bb5':'#35e08a'}"/><rect x="14" y="16" width="52" height="40" rx="12" fill="#e9e4ff" stroke="#7a45ff" stroke-width="3"/><rect x="21" y="25" width="38" height="22" rx="8" fill="#17123c"/>${eye}${mouth}<rect x="26" y="58" width="28" height="16" rx="5" fill="#8a5cff"/><circle cx="40" cy="66" r="3" fill="#35e08a"/></svg>`}
+function bubble(t,mood=''){return `<div class="dx ${mood}">${dex(64,mood)}<div class="bub"><span class="who">DEX</span>${t}</div></div>`}
 
 /* ---------- Data tables ---------- */
 const tbl=(cap,cols,rows,pk=[])=>`<div class="dtw"><div class="cap">${esc(cap)}</div><table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td class="${pk.includes(i)?'pk':''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -215,10 +231,10 @@ const rankOf=x=>RANKS.filter(r=>x>=r[0]).pop()[1];
 function gain(n){S.xp+=n;save();const e=$('#xp');e.textContent='+'+n+' XP';e.style.display='block';clearTimeout(gain.t);gain.t=setTimeout(()=>e.style.display='none',1300)}
 
 /* ---------- Views ---------- */
-let view='dash',aid=null,si=0,order={},mood='',lastFb='';
+let streak=0;let view='dash',aid=null,si=0,order={},mood='',lastFb='';
 function nav(){const items=[['dash','Dashboard','#7a45ff']].concat(ACT.map(a=>['A_'+a.id,a.id+'. '+a.name,a.c]),[['lb','Leaderboard','#b97d00']]);
- return `<nav><div class="brand">${dex(44)}<div><h1>Normalisation Detective</h1><small>Topic 6 Part 1 · UTHM Pagoh</small></div></div>`+items.map(it=>{const id=it[0],on=(view==='act'&&'A_'+aid===id)||view===id;const a=id.startsWith('A_')?ACT.find(x=>x.id===id.slice(2)):null;return `<button class="${on?'on':''}" style="--c:${it[2]}" data-go="${id}"><i></i>${esc(it[1])}${a&&actDone(a)?'<span class="ck">✓</span>':''}</button>`}).join('')+(S.u?`<div id="prof">${ava(S.u.av,40)}<div><b>${esc(S.u.name)}</b><br>${esc(S.u.matric)} · ${esc(S.u.sec)}<br><span class="mu">${rankOf(S.xp)} · ${S.xp} XP</span></div></div>`:'<div id="prof"></div>')+`</nav>`}
-function render(){const m=!S.u?regView():view==='dash'?dashView():view==='lb'?lbView():actView();$('#app').innerHTML=(S.u?nav():'')+`<main style="${S.u?'':'grid-column:1/-1;margin:0 auto'}">${m}</main>`;bind();window.scrollTo(0,0)}
+ return `<nav><div class="brand">${dex(44)}<div><h1>Normalisation Detective</h1><small>Topic 6 Part 1 · UTHM Pagoh</small></div></div>`+items.map(it=>{const id=it[0],on=((view==='act'||view==='res')&&'A_'+aid===id)||view===id;const a=id.startsWith('A_')?ACT.find(x=>x.id===id.slice(2)):null;return `<button class="${on?'on':''}" style="--c:${it[2]}" data-go="${id}"><i></i>${esc(it[1])}${a&&actDone(a)?'<span class="ck">✓</span>':''}</button>`}).join('')+(S.u?`<div id="prof">${ava(S.u.av,40)}<div><b>${esc(S.u.name)}</b><br>${esc(S.u.matric)} · ${esc(S.u.sec)}<br><span class="mu">${rankOf(S.xp)} · ${S.xp} XP</span></div></div>`:'<div id="prof"></div>')+`</nav>`}
+function render(){const m=!S.u?regView():view==='dash'?dashView():view==='lb'?lbView():view==='res'?resView():actView();$('#app').innerHTML=(S.u?nav():'')+`<main style="${S.u?'':'grid-column:1/-1;margin:0 auto'}">${m}</main>`;bind();window.scrollTo(0,0)}
 function bind(){document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g.startsWith('A_')){openAct(g.slice(2))}else{view=g;render();if(g==='lb')loadLb()}});
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openAct(b.dataset.open))}
 function regView(){return `<h2>Register to begin <span class="lv">TOPIC 6 · PART 1</span></h2>${bubble('Welcome to Normalisation Detective. Enter your details and choose your avatar. You will solve cases about redundant data, anomalies and functional dependency, and your results go to your lecturer when everything is complete.')}
@@ -230,7 +246,7 @@ document.addEventListener('click',e=>{if(e.target&&e.target.id==='go'){const n=$
 function dashView(){const dn=ACT.reduce((n,a)=>n+doneCnt(a),0),tt=totalSteps(),pc=Math.round(dn/tt*100);
  return `<div class="brief"><div class="bl"><div class="who"><div class="ava-lg">${ava(S.u.av,84)}</div><div><h2>${esc(S.u.name)}</h2><div class="meta">${esc(S.u.matric)} · ${esc(S.u.sec)}</div><div style="margin-top:6px"><span class="rank">${rankOf(S.xp)}</span><span class="meta">${S.xp} XP</span></div></div></div>
  <div><div class="xpbar"><i style="width:${pc}%"></i></div><div class="xpl"><span>${dn} of ${tt} clues solved</span><span>${S.tot?Math.round(S.ok/S.tot*100):0}% first-try accuracy</span></div></div>
- <div>${allDone()?'<span class="stamp">CASE SOLVED</span> ':''}${allDone()?`<button class="b" id="snd">${S.sent?'Send again':'Send my results'}</button>`:''}<button class="b2" id="rst">Reset progress</button></div></div></div>
+ <div>${allDone()?'<span class="stamp">CASE SOLVED</span> ':''}${allDone()?`<button class="b" id="snd">${S.sent?'Send again':'Send my results'}</button>`:''}<button class="b2" id="rst">Reset progress</button></div></div><div class="bdex">${dex(96,allDone()?'joy':'')}<div class="bub"><span class="who">DEX</span>${allDone()?'All cases closed!':dn?'Keep going, detective!':'Pick a case to start.'}</div></div></div>
  ${bubble(allDone()?'Every case is closed. Excellent work. Check the leaderboard.':'Pick a case below. Work through A to E in order. If an answer is wrong I will give a hint, but never the answer, so keep trying.')}
  <div class="grid">${ACT.map(a=>{const d=doneCnt(a),n=a.steps.length;return `<button class="card" style="--c:${a.c}" data-open="${a.id}"><span class="ic">${a.id}</span><h3>${esc(a.name)}</h3><span class="mu">${d} / ${n} clues</span><span class="pill ${d===n?'ok':''}">${d===n?'Solved':d?'In progress':'Open case'}</span></button>`}).join('')}</div>`}
 function openAct(id){aid=id;view='act';const a=ACT.find(x=>x.id===id);if(!order[id])order[id]=a.shuffle?shuf(a.steps.map((_,i)=>i)):a.steps.map((_,i)=>i);
@@ -247,7 +263,7 @@ function stepBody(s,k,ok){const sv=(st(aid,k)||{}).v;
 document.addEventListener('click',e=>{const t=e.target.closest('button,label');if(!t||view!=='act')return;
  if(t.dataset&&t.dataset.step!==undefined){si=+t.dataset.step;mood='';lastFb='';render();return}
  if(t.id==='nx'){const o=order[aid],nx=o.findIndex((kk,i)=>i>si&&!(st(aid,kk)&&st(aid,kk).ok));si=nx>=0?nx:o.findIndex(kk=>!(st(aid,kk)&&st(aid,kk).ok));mood='';lastFb='';render();return}
- if(t.id==='fin'){view='dash';render();if(allDone())finish();return}
+ if(t.id==='fin'){view='res';render();if(allDone())finish();setTimeout(()=>window.confetti&&confetti(allDone()?220:140),250);return}
  const a=ACT.find(x=>x.id===aid),k=order[aid][si],s=a.steps[k];
  if(t.dataset&&t.dataset.o!==undefined&&s.t==='mcq'){grade(s,k,+t.dataset.o===s.a,t);return}
  if(t.id==='chk'){let right=false,wrongRows=[];
@@ -261,17 +277,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nv'){
 function grade(s,k,right,btn){const a=ACT.find(x=>x.id===aid);const cur=S.st[aid]=S.st[aid]||{};const c=cur[k]=cur[k]||{tries:0,ok:0};
  if(c.ok)return;c.tries++;
  if(right){c.ok=1;if(c.tries===1){S.ok++;gain(20)}else gain(8);S.tot+=c.tries===1?1:0;
-  mood='joy';lastFb=`<div class="card fb good"><div class="verdict"><b style="color:var(--A)">Correct</b></div>${s.e}</div>`;save();
-  render();if(actDone(a)&&allDone()){}}
- else{if(c.tries===1)S.tot++;mood='oops';save();
+  streak=c.tries===1?streak+1:0;mood='joy';lastFb=`<div class="card fb good"><div class="verdict">${dex(40,'joy')}<b style="color:var(--A)">Correct</b>${streak>1?`<span class="streak">${streak} in a row</span>`:''}</div>${s.e}</div>`;save();
+  render();if(window.confetti)confetti(c.tries===1?60:30)}
+ else{if(c.tries===1)S.tot++;streak=0;mood='oops';save();
   const hint=c.tries>=2?s.h:'Not quite. Read the clue again and have another go.';
   if(s.t==='mcq'){document.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.o!==s.a)x.classList.remove('wrong')});btn.classList.add('wrong');btn.disabled=true}
-  lastFb=`<div class="card fb bad"><div class="verdict"><b style="color:var(--R)">Not yet</b></div>${hint}</div>`;
+  lastFb=`<div class="card fb bad"><div class="verdict">${dex(40,'oops')}<b style="color:var(--R)">Not yet</b></div>${hint}</div>`;
   const keepSel=s.t==='multi'?[...document.querySelectorAll('[data-c]:checked')].map(x=>x.dataset.c):null;
   const rows=s.t==='sel'?[...document.querySelectorAll('[data-r]')].map(x=>x.value):null;const wr=s.t==='sel'?[...document.querySelectorAll('.rowq.wrong')].map(x=>[...x.parentNode.children].indexOf(x)):null;const nv=s.t==='num'?$('#nv').value:null;const dis=s.t==='mcq'?[...document.querySelectorAll('.opt:disabled')].map(x=>x.dataset.o):null;
-  const dxEl=document.querySelector('.dx');if(dxEl){dxEl.className='dx oops';dxEl.querySelector('.bub').innerHTML='<span class="who">DEX</span>Hmm, that does not fit the evidence. Try again.'}
+  const dxEl=document.querySelector('.dx');if(dxEl){dxEl.className='dx oops';dxEl.querySelector('svg').outerHTML=dex(64,'oops');dxEl.querySelector('.bub').innerHTML='<span class="who">DEX</span>Hmm, that does not fit the evidence. Try again.'}
   $('#fb').innerHTML=lastFb;
   document.getElementById('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function resView(){const a=ACT.find(x=>x.id===aid),n=a.steps.length,ft=a.steps.filter((_,i)=>(st(a.id,i)||{}).tries===1).length,p=ft/n,nx=ACT[ACT.indexOf(a)+1],star=Math.max(1,Math.round(p*5));
+ return `<div class="card"><div class="resulthead">${ava(S.u.av,84)}${dex(84,p>=.6?'joy':'think')}<div><h2>${esc(a.name)}: complete</h2><p class="big">${ft} / ${n} <span class="pips">${'★'.repeat(star)}${'☆'.repeat(5-star)}</span></p><span class="stamp">CASE CLOSED</span><p>${p>=.8?'Strong result. You have this part covered.':'Case closed. Good progress. Review the clues you missed on the first try.'}</p></div></div>${nx&&!allDone()?`<button class="b" data-open="${nx.id}">Next case: ${esc(nx.name)}</button>`:''}<button class="b2" data-go="dash">Dashboard</button></div>`+(allDone()?`<div class="card"><div class="resulthead">${dex(72,'joy')}<div><h3>ALL 5 CASES CLOSED</h3><p>Rank: <b>${rankOf(S.xp)}</b> · ${S.xp} XP. ${SHEET_URL?'Your results are being sent to your lecturer.':'Results are saved on this device.'}</p><button class="b" id="snd">Send again</button><button class="b2" data-go="lb">Leaderboard</button></div></div></div>`:'');}
 function finish(){send();toast('Case file complete. Sending your results…')}
 
 /* ---------- Send and leaderboard ---------- */
@@ -283,6 +301,43 @@ function lbView(){return `<h2>Leaderboard <span class="lv">TOPIC 6 · P1</span><
 function loadLb(){const t=$('#lt');if(!SHEET_URL){t.textContent='The Google Sheet link is not set, so the leaderboard is unavailable.';return}
  fetch(SHEET_URL+'?action=board&level='+LEVEL).then(r=>r.json()).then(d=>{const rows=(d.rows||[]);if(!rows.length){t.textContent='No scores yet. Be the first.';return}
   t.outerHTML=`<table class="lb"><thead><tr><th>#</th><th></th><th>Name</th><th>Sec</th><th>XP</th><th>Solved</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${S.u&&r.matric===S.u.matric?'me':''}"><td><span class="rk r${i+1}">${i+1}</span></td><td>${ava(+r.avatar||0,30)}</td><td>${esc(r.name)}</td><td>${esc(r.section)}</td><td>${esc(r.xp)}</td><td>${esc(r.solved)}/${esc(r.of)}</td></tr>`).join('')}</tbody></table>`}).catch(()=>t.textContent='Could not load the leaderboard.')}
+/* ---- animated campus + confetti (ported from ERD Level 3) ---- */
+(()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(()=>{const W=1600,H=320;let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const pal=['#19cde8','#8a5cff','#ff3bb5','#35e08a'];
+ // block: modern campus building with louvres and neon edge
+ const blk=(x,w,h,ac,ft=3)=>{const y=H-h;let o=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="${ac}" stroke-width="1.4" stroke-opacity=".8"/><rect x="${x}" y="${y}" width="${w}" height="5" fill="${ac}" fill-opacity=".75"/>`;
+  const fl=Math.max(1,Math.floor((h-14)/(h>110?26:22)));for(let f=0;f<fl;f++){const fy=y+14+f*((h-18)/fl);o+=`<rect x="${x+5}" y="${fy|0}" width="${w-10}" height="${((h-18)/fl-6)|0}" fill="${ac}" fill-opacity=".10" stroke="${ac}" stroke-opacity=".35" stroke-width=".8"/>`;
+   const n=Math.floor((w-10)/9);for(let k=0;k<n;k++){if(r()<.35)o+=`<rect class="wd" x="${x+7+k*9}" y="${(fy+3)|0}" width="5" height="${Math.max(3,((h-18)/fl-12)|0)}" fill="${ac}" opacity=".7"/>`}}
+  return o+`<path d="M${x} ${y} h${w}" stroke="${ac}" stroke-width="2"/>`};
+ const palm=(x,h,sc=1)=>`<g transform="translate(${x} ${H}) scale(${sc})"><path d="M0 0 Q4 ${-h*.5} 0 ${-h}" stroke="#7d6bb8" stroke-width="3" fill="none"/>${[-70,-35,0,35,70,110,-110].map(a=>`<path d="M0 ${-h} q${Math.sin(a*Math.PI/180)*22} ${-14-Math.abs(Math.cos(a*Math.PI/180))*10} ${Math.sin(a*Math.PI/180)*44} ${Math.abs(Math.sin(a*Math.PI/180))*18+6}" stroke="#35c88a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+ let b='';
+ // distant hills
+ b+=`<path d="M0 ${H} V228 Q140 170 300 214 Q430 130 560 205 Q700 160 820 210 Q980 120 1130 200 Q1300 150 1450 205 Q1540 180 1600 215 V${H}Z" fill="#e4dcff" opacity=".8"/><path d="M0 ${H} V258 Q200 214 380 250 Q560 200 760 248 Q980 205 1180 250 Q1400 212 1600 252 V${H}Z" fill="#d3f1ee" opacity=".85"/>`;
+ // clouds
+ b+=`<g class="cl" fill="#fff" opacity=".85"><ellipse cx="260" cy="60" rx="60" ry="12"/><ellipse cx="300" cy="52" rx="38" ry="12"/><ellipse cx="1180" cy="84" rx="70" ry="12"/><ellipse cx="1224" cy="74" rx="40" ry="12"/></g>`;
+ // campus blocks left
+ b+=blk(30,86,98,'#19cde8')+blk(124,70,142,'#8a5cff')+blk(202,96,84,'#ff3bb5')+blk(306,64,118,'#35e08a');
+ // surau / dewan with dome (centre-left)
+ const cx=520;b+=`<rect x="${cx-70}" y="${H-80}" width="140" height="80" fill="#fff" stroke="#8a5cff" stroke-width="1.4" stroke-opacity=".85"/><path d="M${cx-38} ${H-80} Q${cx-38} ${H-138} ${cx} ${H-138} Q${cx+38} ${H-138} ${cx+38} ${H-80}Z" fill="#f3eeff" stroke="#8a5cff" stroke-width="1.6"/><path d="M${cx} ${H-138} V${H-158}" stroke="#ff3bb5" stroke-width="2"/><circle class="rl" cx="${cx}" cy="${H-160}" r="3" fill="#ff3bb5"/><path d="M${cx-22} ${H-80} V${H-104} Q${cx} ${H-120} ${cx+22} ${H-104} V${H-80}" fill="none" stroke="#19cde8" stroke-width="1.2" stroke-opacity=".8"/><path d="M${cx-60} ${H-60} h120 M${cx-60} ${H-44} h120 M${cx-60} ${H-28} h120" stroke="#8a5cff" stroke-opacity=".35"/><rect x="${cx-86}" y="${H-110}" width="10" height="110" fill="#fff" stroke="#19cde8" stroke-width="1.2"/><path d="M${cx-86} ${H-110} l5 -16 l5 16" fill="#fff" stroke="#19cde8" stroke-width="1.2"/><circle class="rl" cx="${cx-81}" cy="${H-128}" r="2.2" fill="#ff3bb5"/>`;
+ // tower with ring (library / admin) 
+ const tx=720;b+=`<rect x="${tx-18}" y="${H-190}" width="36" height="190" fill="#fff" stroke="#19cde8" stroke-width="1.4" stroke-opacity=".85"/><rect x="${tx-30}" y="${H-206}" width="60" height="22" rx="3" fill="#fff" stroke="#8a5cff" stroke-width="1.4"/><rect x="${tx-24}" y="${H-200}" width="48" height="10" fill="#19cde8" fill-opacity=".25"/><circle cx="${tx}" cy="${H-148}" r="11" fill="#fff" stroke="#ff3bb5" stroke-width="1.6"/><path d="M${tx} ${H-148} V${H-156} M${tx} ${H-148} L${tx+6} ${H-144}" stroke="#ff3bb5" stroke-width="1.6" stroke-linecap="round"/><path d="M${tx} ${H-206} V${H-228}" stroke="#8a5cff" stroke-width="2"/><circle class="rl" cx="${tx}" cy="${H-230}" r="3" fill="#ff3bb5"/>`+[0,1,2,3,4].map(i=>`<rect class="wd" x="${tx-12}" y="${H-122+i*20}" width="24" height="8" fill="#19cde8" opacity=".6"/>`).join('');
+ // main gate sign
+ b+=`<g><rect x="800" y="${H-70}" width="210" height="52" rx="3" fill="#fff" stroke="#ff3bb5" stroke-width="1.6"/><rect x="800" y="${H-70}" width="210" height="6" fill="#ff3bb5"/><text x="905" y="${H-44}" text-anchor="middle" font-family="Orbitron,sans-serif" font-weight="800" font-size="17" fill="#1a1640">UTHM</text><text x="905" y="${H-27}" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="11.5" fill="#8a5cff" letter-spacing="1.4">KAMPUS CAWANGAN PAGOH</text><path d="M814 ${H-18} v18 M996 ${H-18} v18" stroke="#8a5cff" stroke-width="3"/></g>`;
+ // blocks right
+ b+=blk(1050,90,128,'#35e08a')+blk(1148,74,92,'#19cde8')+blk(1230,100,150,'#8a5cff')+blk(1338,70,100,'#ff3bb5')+blk(1416,86,76,'#19cde8')+blk(1510,80,112,'#35e08a');
+ // walkway + palms
+ b+=palm(770,60,.9)+palm(1030,70,1)+palm(1212,50,.8)+palm(1495,64,.9)+palm(380,56,.85)+palm(10,66,1);
+ b+=`<rect y="${H-8}" width="${W}" height="8" fill="#fff" opacity=".9"/><path d="M0 ${H-8} H${W}" stroke="#19cde8" stroke-width="1.5" stroke-opacity=".8"/><path d="M0 ${H-4} H${W}" stroke="#ff3bb5" stroke-width="1" stroke-opacity=".6" stroke-dasharray="14 12"/>`;
+ // delivery drone
+ const dr=`<g class="drone"><g transform="translate(0 70)"><rect x="-12" y="-4" width="24" height="9" rx="4" fill="#fff" stroke="#8a5cff" stroke-width="1.5"/><path d="M-18 -8 h12 M6 -8 h12" stroke="#19cde8" stroke-width="2"/><path d="M-4 5 v7 h8 v-7" fill="#ff3bb5" fill-opacity=".3" stroke="#ff3bb5"/><circle class="rl" cx="0" cy="-1" r="1.8" fill="#ff3bb5"/></g></g>`;
+ document.body.insertAdjacentHTML('afterbegin',`<div class=campus aria-hidden=true><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">${b}${dr}</svg></div>`)})();
+const cv=document.createElement('canvas');cv.id='conf';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+const cx=cv.getContext('2d');let ps=[],raf=0;
+const CO=['#00e5ff','#ff2bd6','#ffd23f','#39ff88','#a56bff','#ff8a1f'];
+function tick(){cx.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.vy+=.12;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.max(0,1-p.y/cv.height*.7);p.s?cx.fillRect(-p.w/2,-p.h/2,p.w,p.h):(cx.beginPath(),cx.arc(0,0,p.w/2,0,7),cx.fill());cx.restore()});ps=ps.filter(p=>p.y<cv.height+20);if(ps.length)raf=requestAnimationFrame(tick);else{raf=0;cx.clearRect(0,0,cv.width,cv.height)}}
+window.confetti=(n=110)=>{if(rm)return;cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=4+Math.random()*9;ps.push({x:cv.width/2+(Math.random()-.5)*160,y:cv.height*.35,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-6,w:6+Math.random()*7,h:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:CO[i%6],s:Math.random()<.65})}if(!raf)raf=requestAnimationFrame(tick)};
+})();
 render();
 </script>
 </body>
