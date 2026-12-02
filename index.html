@@ -84,7 +84,7 @@ select:focus,input:focus{border-color:var(--E);box-shadow:0 0 0 3px rgba(0,150,1
 table{border-collapse:collapse;width:100%}th,td{padding:7px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
 th{color:var(--E);font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .dtw td{font-family:'Share Tech Mono',monospace;font-size:14.5px;white-space:nowrap}.pk{text-decoration:underline;text-decoration-thickness:2px}
-.lb th,.lb td{white-space:nowrap}tr.me{background:rgba(214,23,156,.1)}tbody tr:hover td{background:rgba(0,150,199,.06)}
+.lb th,.lb td{white-space:nowrap}.pager{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin:14px 0 4px}.pager .b2{margin:2px;min-width:38px}.pager .b2:disabled{opacity:.4;cursor:not-allowed}.pager .pgn.on{background:var(--E);color:#fff}.pginfo{text-align:center;margin:4px 0 0;font-size:13px}tr.me{background:rgba(214,23,156,.1)}tbody tr:hover td{background:rgba(0,150,199,.06)}
 .rk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:2px;background:#f1eeff;border:1px solid var(--ln);color:var(--mu);font-size:13px}.rk.r1{background:linear-gradient(135deg,#ffe14d,#ff9f1c);color:#0d0a2e;border-color:#ffe14d}.rk.r2{background:#c9d4ff;color:#0d0a2e}.rk.r3{background:#ff9a5a;color:#0d0a2e}
 .stamp{display:inline-block;font-size:15px;font-weight:700;color:var(--A);background:rgba(12,154,94,.1);border:2px solid var(--A);border-radius:2px;padding:0 12px;letter-spacing:.14em;transform:rotate(-3deg);animation:stamp .3s ease-out}
 @keyframes stamp{from{transform:scale(1.8) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(-3deg);opacity:1}}
@@ -298,9 +298,16 @@ function send(){if(!S.u)return;if(!SHEET_URL){toast('Results saved on this devic
  fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload())}).then(()=>{S.sent=1;save();toast('Results sent to your lecturer.');if(view==='dash')render()}).catch(()=>toast('Could not send. Check your internet and press Send again.'))}
 document.addEventListener('click',e=>{if(e.target.id==='snd')send();if(e.target.id==='rst')ask('Reset all progress and details on this device?',()=>{S=S0();save();order={};view='dash';render()})});
 function lbView(){return `<h2>Leaderboard <span class="lv">TOPIC 6 · P1</span></h2><div class="card"><div id="lt" class="mu">Loading…</div></div>`}
+const LB_PER=20;let lbRows=[],lbPage=0;
+function lbRender(){const el=$('#lb-wrap');if(!el)return;const n=lbRows.length,pages=Math.max(1,Math.ceil(n/LB_PER));lbPage=Math.min(Math.max(0,lbPage),pages-1);const st=lbPage*LB_PER,part=lbRows.slice(st,st+LB_PER);
+ const nums=[];for(let p=0;p<pages;p++){if(p===0||p===pages-1||Math.abs(p-lbPage)<=1)nums.push(p);else if(nums[nums.length-1]!==-1)nums.push(-1)}
+ const pager=pages>1?`<div class="pager"><button class="b2" data-pg="${lbPage-1}" ${lbPage===0?'disabled':''}>&lt; Prev</button>${nums.map(p=>p===-1?'<span class="mu">…</span>':`<button class="b2 pgn ${p===lbPage?'on':''}" data-pg="${p}">${p+1}</button>`).join('')}<button class="b2" data-pg="${lbPage+1}" ${lbPage===pages-1?'disabled':''}>Next &gt;</button></div><p class="mu pginfo">Showing ${st+1}-${Math.min(st+LB_PER,n)} of ${n} students</p>`:`<p class="mu pginfo">${n} student${n>1?'s':''}</p>`;
+ el.innerHTML=`<table class="lb"><thead><tr><th>#</th><th>Avatar</th><th>Name</th><th>Sec</th><th>Rank</th><th>XP</th><th>Solved</th></tr></thead><tbody>${part.map((r,k)=>{const i=st+k;return `<tr class="${S.u&&r.matric===S.u.matric?'me':''}"><td><span class="rk r${i+1}">${i+1}</span></td><td>${ava(+r.avatar||0,30)}</td><td>${esc(r.name)}</td><td>${esc(r.section)}</td><td><span class="rank">${esc(rankOf(+r.xp||0))}</span></td><td>${esc(r.xp)}</td><td>${esc(r.solved)}/${esc(r.of)}</td></tr>`}).join('')}</tbody></table>${pager}`;
+ el.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{lbPage=+b.dataset.pg;lbRender()})}
 function loadLb(){const t=$('#lt');if(!SHEET_URL){t.textContent='The Google Sheet link is not set, so the leaderboard is unavailable.';return}
- fetch(SHEET_URL+'?action=board&level='+LEVEL).then(r=>r.json()).then(d=>{const rows=(d.rows||[]);if(!rows.length){t.textContent='No scores yet. Be the first.';return}
-  t.outerHTML=`<table class="lb"><thead><tr><th>#</th><th>Avatar</th><th>Name</th><th>Sec</th><th>Rank</th><th>XP</th><th>Solved</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${S.u&&r.matric===S.u.matric?'me':''}"><td><span class="rk r${i+1}">${i+1}</span></td><td>${ava(+r.avatar||0,30)}</td><td>${esc(r.name)}</td><td>${esc(r.section)}</td><td><span class="rank">${esc(rankOf(+r.xp||0))}</span></td><td>${esc(r.xp)}</td><td>${esc(r.solved)}/${esc(r.of)}</td></tr>`).join('')}</tbody></table>`}).catch(()=>t.textContent='Could not load the leaderboard.')}
+ fetch(SHEET_URL+'?action=board&level='+LEVEL).then(r=>r.json()).then(d=>{lbRows=(d.rows||[]);if(!lbRows.length){t.textContent='No scores yet. Be the first.';return}
+  const me=S.u?lbRows.findIndex(r=>r.matric===S.u.matric):-1;lbPage=me>=0?Math.floor(me/LB_PER):0;
+  t.outerHTML='<div id="lb-wrap"></div>';lbRender()}).catch(()=>t.textContent='Could not load the leaderboard.')}
 /* ---- animated campus + confetti (ported from ERD Level 3) ---- */
 (()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 (()=>{const W=1600,H=320;let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
